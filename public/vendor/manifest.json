@@ -1,0 +1,119 @@
+{
+  "packages": [
+    {
+      "name": "tesseract.js",
+      "version": "7.0.0",
+      "license": "Apache-2.0",
+      "archiveSha512": "7b13c191dfb3fb033506e324c7f063bf8dce78b07184be64296b33ffd258f835dc5dd8818e201c874578f50477a0026a09a2f9a94444d2fc7d128f86e5813b98",
+      "source": "https://registry.npmjs.org/tesseract.js/7.0.0"
+    },
+    {
+      "name": "tesseract.js-core",
+      "version": "7.0.0",
+      "license": "Apache-2.0",
+      "archiveSha512": "5a7347e75f0dce66d2abdce04cf7a817c73ec668a54bcac5225d5829b93fa6dbae73ba7a70b3442cdb8f033726b18c38e7471ae9b2daf23dedd1502dab8df957",
+      "source": "https://registry.npmjs.org/tesseract.js-core/7.0.0"
+    },
+    {
+      "name": "@tesseract.js-data/eng",
+      "version": "1.0.0",
+      "license": "MIT",
+      "archiveSha512": "99b4ee9a6e8a40f507cb34cf41a17739b5d89f1d12aaa7d5da769ba855500700fa2a5ecf84648b4b33a57c54d6cb43f7063821692280d96f46075f4993e65c4e",
+      "source": "https://registry.npmjs.org/@tesseract.js-data/eng/1.0.0"
+    }
+  ],
+  "files": [
+    {
+      "path": "public/vendor/ocr/NOTICE.txt",
+      "bytes": 416
+    },
+    {
+      "path": "public/vendor/ocr/core/tesseract-core-lstm.wasm",
+      "bytes": 2855361
+    },
+    {
+      "path": "public/vendor/ocr/core/tesseract-core-lstm.wasm.js",
+      "bytes": 3896484
+    },
+    {
+      "path": "public/vendor/ocr/core/tesseract-core-relaxedsimd-lstm.wasm",
+      "bytes": 2862266
+    },
+    {
+      "path": "public/vendor/ocr/core/tesseract-core-relaxedsimd-lstm.wasm.js",
+      "bytes": 3905767
+    },
+    {
+      "path": "public/vendor/ocr/core/tesseract-core-relaxedsimd.wasm",
+      "bytes": 3456075
+    },
+    {
+      "path": "public/vendor/ocr/core/tesseract-core-relaxedsimd.wasm.js",
+      "bytes": 4697227
+    },
+    {
+      "path": "public/vendor/ocr/core/tesseract-core-simd-lstm.wasm",
+      "bytes": 2857601
+    },
+    {
+      "path": "public/vendor/ocr/core/tesseract-core-simd-lstm.wasm.js",
+      "bytes": 3899472
+    },
+    {
+      "path": "public/vendor/ocr/core/tesseract-core-simd.wasm",
+      "bytes": 3451410
+    },
+    {
+      "path": "public/vendor/ocr/core/tesseract-core-simd.wasm.js",
+      "bytes": 4690932
+    },
+    {
+      "path": "public/vendor/ocr/core/tesseract-core.wasm",
+      "bytes": 3449168
+    },
+    {
+      "path": "public/vendor/ocr/core/tesseract-core.wasm.js",
+      "bytes": 4687944
+    },
+    {
+      "path": "public/vendor/ocr/lang/eng.traineddata.gz",
+      "bytes": 2952873
+    },
+    {
+      "path": "public/vendor/ocr/licenses/english-data/README.md",
+      "bytes": 381
+    },
+    {
+      "path": "public/vendor/ocr/licenses/english-data/package.json",
+      "bytes": 530
+    },
+    {
+      "path": "public/vendor/ocr/licenses/tesseract.js/LICENSE.md",
+      "bytes": 11357
+    },
+    {
+      "path": "public/vendor/ocr/licenses/tesseract.js/tesseract.min.js.LICENSE.txt",
+      "bytes": 149
+    },
+    {
+      "path": "public/vendor/ocr/licenses/tesseract.js/worker.min.js.LICENSE.txt",
+      "bytes": 466
+    },
+    {
+      "path": "public/vendor/ocr/licenses/tesseract.js-core/LICENSE",
+      "bytes": 11358
+    },
+    {
+      "path": "public/vendor/ocr/manifest.json",
+      "bytes": 4605
+    },
+    {
+      "path": "public/vendor/ocr/tesseract.min.js",
+      "bytes": 62961
+    },
+    {
+      "path": "public/vendor/ocr/worker.min.js",
+      "bytes": 111307
+    }
+  ]
+}

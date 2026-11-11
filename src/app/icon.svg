@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <style>
+    .bg { fill: #0F0F0F; }
+    .ring { fill: none; stroke: transparent; stroke-width: 2; }
+    @media (prefers-color-scheme: dark) {
+      .ring { stroke: #333333; }
+    }
+  </style>
+  <rect class="bg" x="0" y="0" width="64" height="64" />
+  <rect class="ring" x="1" y="1" width="62" height="62" />
+  <rect x="9" y="9" width="20" height="20" fill="#F4F2EE" />
+  <rect x="35" y="9" width="20" height="20" fill="#D6F23A" />
+  <rect x="9" y="35" width="20" height="20" fill="#FF4D2E" />
+  <rect x="35" y="35" width="20" height="20" fill="#5B2BFF" />
+</svg>

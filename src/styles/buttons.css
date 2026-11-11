@@ -1,0 +1,183 @@
+/* === Buttons: square chip system === */
+
+/* 1. ChipButton — icon square + label block */
+.chip-btn {
+  --chip-bg: var(--swatch-accent);
+  --chip-fg: #ffffff;
+  --chip-hover-bg: var(--swatch-ink);
+  --chip-hover-fg: #ffffff;
+  display: inline-flex;
+  align-items: stretch;
+  gap: 2px;
+  height: 2.6rem;
+  text-decoration: none;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--chip-fg);
+}
+.chip-btn[data-tone="volt"] {
+  --chip-bg: var(--swatch-volt);
+  --chip-fg: var(--swatch-ink);
+  --chip-hover-bg: #ffffff;
+  --chip-hover-fg: var(--swatch-ink);
+}
+.chip-btn[data-tone="coral"] {
+  --chip-bg: var(--swatch-coral);
+}
+.chip-btn[data-tone="ink"] {
+  --chip-bg: var(--swatch-ink);
+  --chip-hover-bg: var(--swatch-accent);
+}
+.chip-btn__icon,
+.chip-btn__label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--chip-bg);
+  color: var(--chip-fg);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+.chip-btn__icon {
+  width: 2.6rem;
+  overflow: hidden;
+}
+.chip-btn__arrow {
+  width: 1rem;
+  height: 1rem;
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.chip-btn__label {
+  padding: 0 1rem;
+  font-family: var(--font-heading);
+  font-stretch: var(--display-stretch);
+  font-weight: 700;
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.chip-btn:hover .chip-btn__icon,
+.chip-btn:hover .chip-btn__label {
+  background-color: var(--chip-hover-bg);
+  color: var(--chip-hover-fg);
+}
+.chip-btn:hover .chip-btn__arrow {
+  transform: translateX(3px);
+}
+
+/* 2. BoxButton — white square nav box with dot + rolling label */
+.box-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.25rem;
+  padding: 0 0.9rem 0 0.75rem;
+  background: #ffffff;
+  color: var(--swatch-ink);
+  text-decoration: none;
+  cursor: pointer;
+  border: 0;
+  font-family: var(--font-heading);
+  font-stretch: var(--display-stretch);
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.box-btn__dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--swatch-accent);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease;
+}
+.box-btn:hover .box-btn__dot {
+  transform: scale(1.6);
+  background: var(--swatch-coral);
+}
+.box-btn__roll {
+  display: inline-grid;
+  overflow: hidden;
+  height: 1em;
+}
+.box-btn__text {
+  grid-area: 1 / 1;
+  transition: transform 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.box-btn__text + .box-btn__text {
+  transform: translateY(110%);
+}
+.box-btn:hover .box-btn__text:first-child {
+  transform: translateY(-110%);
+}
+.box-btn:hover .box-btn__text + .box-btn__text {
+  transform: translateY(0);
+}
+
+/* 3. Btn Link (kept for inner pages) */
+.btn-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-alt);
+  font-size: 1.15rem;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn-link__arrow {
+  width: 1.25rem;
+  height: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--swatch-accent);
+  color: #ffffff;
+}
+.btn-link:hover .btn-link__arrow svg {
+  transform: translate(1px, -1px);
+}
+
+/* 4. Scroll-to-top — square */
+.scroll-top-btn {
+  position: relative;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0;
+  background-color: #ffffff;
+  color: var(--swatch-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+}
+.scroll-top-btn__bg {
+  position: absolute;
+  inset: 0;
+  background-color: var(--swatch-accent-glow);
+  transform: translateY(102%);
+  transition: transform 0.38s cubic-bezier(0.32, 0.72, 0, 1);
+  z-index: 0;
+}
+.scroll-top-btn:hover .scroll-top-btn__bg {
+  transform: translateY(0%);
+}
+.scroll-top-btn svg {
+  position: relative;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip-btn__arrow,
+  .chip-btn__icon,
+  .chip-btn__label,
+  .box-btn__dot,
+  .box-btn__text,
+  .scroll-top-btn__bg {
+    transition: none !important;
+  }
+}

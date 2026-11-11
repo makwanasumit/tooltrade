@@ -1,0 +1,4 @@
+Self-hosted Tesseract.js 7.0.0 and Tesseract.js-core 7.0.0 (Apache-2.0).
+English language package @tesseract.js-data/eng 1.0.0 (MIT package metadata); trained data originates from the Tesseract tessdata project.
+Package and bundled dependency license texts are included in licenses/.
+Source archives and registry metadata: see manifest.json. Files are unmodified copies from integrity-verified npm release archives.
