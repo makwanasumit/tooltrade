@@ -1,5 +1,6 @@
 import { CATEGORIES, TOOLS_REGISTRY } from "../src/lib/tools/registry";
 import modelsData from "../src/lib/data/models.json";
+import { EXAM_SPECS } from "../src/lib/content/exam-specs";
 
 function daysBetweenIso(isoDate: string, now = new Date()): number {
   const parsed = Date.parse(`${isoDate}T00:00:00Z`);
@@ -56,6 +57,24 @@ for (const tool of TOOLS_REGISTRY) {
       console.error(`Tool ${tool.id} links to unknown relatedToolId: ${relId}`);
       hasError = true;
     }
+  }
+}
+
+for (const spec of EXAM_SPECS) {
+  const age = daysBetweenIso(spec.reviewedAt);
+  if (age > spec.maxAgeDays) {
+    console.error(`Exam sizes for "${spec.slug}" were last checked ${age} days ago (max ${spec.maxAgeDays}). Re-check the official notice and update reviewedAt.`);
+    hasError = true;
+  }
+  for (const preset of spec.presets) {
+    if (!(preset.minKb < preset.maxKb) || preset.width < 10 || preset.height < 10 || preset.width > 4000 || preset.height > 4000) {
+      console.error(`Exam preset ${spec.slug}/${preset.id} has invalid limits.`);
+      hasError = true;
+    }
+  }
+  if (!spec.sources.length || spec.sources.some((source) => !source.url.startsWith("https://"))) {
+    console.error(`Exam sizes for "${spec.slug}" need at least one https official source.`);
+    hasError = true;
   }
 }
 

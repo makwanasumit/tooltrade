@@ -14,6 +14,7 @@ import robots from "@/app/robots";
 import { GET as getLlmsTxt } from "@/app/llms.txt/route";
 import { GET as getLlmsFullTxt } from "@/app/llms-full.txt/route";
 import { GET as getIndexNowTxt } from "@/app/indexnow-key.txt/route";
+import { EXAM_SPECS } from "@/lib/content/exam-specs";
 
 const origSiteUrl = process.env.NEXT_PUBLIC_SITE_URL;
 
@@ -43,7 +44,8 @@ describe("SEO, AEO, GEO & Indexing configuration", () => {
     delete process.env.NEXT_PUBLIC_SITE_URL;
     const entries = sitemap();
     const publishedCount = TOOLS_REGISTRY.filter((t) => t.status === "published").length;
-    expect(entries.length).toBe(9 + CATEGORIES.length + publishedCount + GUIDES.length);
+    expect(entries.length).toBe(9 + CATEGORIES.length + publishedCount + GUIDES.length + 1 + EXAM_SPECS.length);
+    expect(entries.some((entry) => entry.url.endsWith("/exam-photo-signature-size/ibps"))).toBe(true);
     for (const entry of entries) {
       expect(entry.url.startsWith("https://everydaytools.sumitmakwana.com")).toBe(true);
       expect(entry.url).not.toContain("everyday-tools.example");

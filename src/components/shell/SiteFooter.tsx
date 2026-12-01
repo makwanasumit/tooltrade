@@ -29,6 +29,7 @@ const FOOTER_COLUMNS: { title: string; links: { href: string; label: string }[] 
       { href: "/accuracy", label: "Accuracy & corpus results" },
       { href: "/guides/verify-local-processing", label: "Verify local processing" },
       { href: "/guides", label: "All task guides" },
+      { href: "/exam-photo-signature-size", label: "Exam photo & signature sizes" },
       { href: "/about", label: "About & standards" },
     ],
   },

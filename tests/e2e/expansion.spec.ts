@@ -94,6 +94,33 @@ test.describe("Tool expansion", () => {
         await page.getByLabel("Result text").fill("Edited text");
         await expect(page.getByLabel("Result text")).toHaveValue("Edited text");
     });
+    test("exam page presets reach the official KB range, including the minimum", async ({ page }) => {
+        await page.goto("/exam-photo-signature-size/ibps", { waitUntil: "networkidle" });
+        await expect(page.locator('meta[name="robots"]')).not.toHaveAttribute("content", /noindex/);
+        await page.getByRole("radio", { name: "Signature" }).click();
+        const png = await page.evaluate(async () => {
+            const canvas = document.createElement("canvas");
+            canvas.width = 600; canvas.height = 250;
+            const ctx = canvas.getContext("2d")!;
+            ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, 600, 250);
+            ctx.strokeStyle = "#000"; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(40, 180); ctx.lineTo(560, 90); ctx.stroke();
+            const blob = await new Promise<Blob>(resolve => canvas.toBlob(b => resolve(b!), "image/png"));
+            return Array.from(new Uint8Array(await blob.arrayBuffer()));
+        });
+        await page.locator('input[type="file"]').setInputFiles({ name: "signature.png", mimeType: "image/png", buffer: Buffer.from(png) });
+        await expect(page.locator("#ps-w")).toHaveValue("140");
+        await expect(page.locator("#ps-h")).toHaveValue("60");
+        await expect(page.locator("#ps-min")).toHaveValue("10");
+        await expect(page.locator("#ps-kb")).toHaveValue("20");
+        await page.getByRole("button", { name: /Resize to Target KB/ }).click();
+        await expect(page.getByText(/Within your limits: 140×60 px/)).toBeVisible();
+        const download = page.waitForEvent("download");
+        await page.getByRole("button", { name: /Download JPG/ }).click();
+        const path = await (await download).path();
+        const size = (await import("node:fs")).statSync(path).size;
+        expect(size).toBeGreaterThanOrEqual(10 * 1024);
+        expect(size).toBeLessThanOrEqual(20 * 1000);
+    });
     test("DOCX Markdown, hash vector, timezone and DST errors", async ({ page }) => {
         const zip = new JSZip();
         zip.file("word/document.xml", '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr><w:r><w:t>Sample heading</w:t></w:r></w:p></w:body></w:document>');

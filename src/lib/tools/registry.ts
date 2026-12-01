@@ -301,7 +301,8 @@ export const TOOLS_REGISTRY: readonly ToolDefinition[] = [
     supportedFormats: ["JPEG", "PNG", "WebP"],
     limitations: [
       "Extremely tiny byte targets (for example under 5 KB at large dimensions) may be impossible without changing format to JPEG or lowering dimensions; if the target cannot be reached cleanly, the tool explains why and shows the closest output.",
-      "No unverified exam or government portal presets are hard-coded; always enter the dimensions and KB limits printed on your official form.",
+      "Exam presets are offered only on exam pages whose sizes were checked against the official notice; for any other form, enter the dimensions and KB limits printed on your notice.",
+      "When a portal sets a minimum file size and a small image comes out under it, JPEG output is raised to the minimum with padding inside the file; the picture is unchanged.",
     ],
     instructions: [
       "Select your photo or scanned signature image.",
@@ -310,9 +311,9 @@ export const TOOLS_REGISTRY: readonly ToolDefinition[] = [
     ],
     faqs: [
       {
-        question: "Why aren't specific exam presets pre-filled?",
+        question: "Are there presets for exams like IBPS, SSC or UGC-NET?",
         answer:
-          "Application portals change pixel and file-size rules frequently. Rather than risking outdated presets, you enter the exact specifications from your form instructions and we verify the output against them.",
+          "Yes, on separate exam pages for IBPS, SSC, and UGC-NET & CSIR-NET. Each lists the sizes from the official notice, links to it, and shows when it was last checked. Portals change their rules, so for any other form enter the sizes printed on your own notice.",
       },
       {
         question: "How do I resize a photo to 20 KB for an exam form?",

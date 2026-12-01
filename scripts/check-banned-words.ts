@@ -6,6 +6,7 @@ const TARGET_FILES = [
   "src/lib/tools/expansion-registry.ts",
   ...fs.readdirSync("src/features/expansion").filter(name => /\.tsx?$/.test(name)).map(name => `src/features/expansion/${name}`),
   "src/lib/content/guides.ts",
+  "src/lib/content/exam-specs.ts",
   "src/app/accuracy/page.tsx",
   "src/features/ai-prep/redactor/PiiRedactorTool.tsx",
   "src/features/ai-prep/hidden-text/HiddenTextScannerTool.tsx",

@@ -1,5 +1,6 @@
 import { CATEGORIES, TOOLS_REGISTRY } from "@/lib/tools/registry";
 import { GUIDES } from "@/lib/content/guides";
+import { EXAM_SPECS } from "@/lib/content/exam-specs";
 import { evaluateDetectorCorpus } from "@/lib/detectors/corpus";
 import { DETECTOR_SET_VERSION } from "@/lib/detectors/registry";
 import {
@@ -50,6 +51,15 @@ export function GET() {
     }
     lines.push("");
   }
+
+  lines.push("## Exam Photo & Signature Sizes", "");
+  lines.push(`- [All exams](${absoluteUrl("/exam-photo-signature-size")}): Official upload sizes checked against each notice, with a local resizer.`);
+  for (const spec of EXAM_SPECS) {
+    lines.push(
+      `- [${spec.name}](${absoluteUrl(`/exam-photo-signature-size/${spec.slug}`)}): ${spec.presets.map((p) => `${p.label} ${p.pixelNote ? "" : `${p.width}×${p.height} px, `}${p.minKb}–${p.maxKb} KB`).join("; ")}. Source: ${spec.covers}, checked ${spec.reviewedAt}.`,
+    );
+  }
+  lines.push("");
 
   lines.push("## Guides & Trust Methodology", "");
   lines.push(

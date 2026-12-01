@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { CATEGORIES, TOOLS_REGISTRY } from "@/lib/tools/registry";
 import { GUIDES } from "@/lib/content/guides";
+import { EXAM_SPECS } from "@/lib/content/exam-specs";
 import { SITE_LAST_REVIEWED, absoluteUrl } from "@/lib/seo/site";
 
 function parseIsoDate(dateStr?: string): Date {
@@ -54,5 +55,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.75,
   }));
 
-  return [...staticPages, ...categoryPages, ...toolPages, ...guidePages];
+  const examPages: MetadataRoute.Sitemap = [
+    { url: absoluteUrl("/exam-photo-signature-size"), lastModified: defaultMod, changeFrequency: "monthly" as const, priority: 0.85 },
+    ...EXAM_SPECS.map((spec) => ({
+      url: absoluteUrl(`/exam-photo-signature-size/${spec.slug}`),
+      lastModified: parseIsoDate(spec.reviewedAt),
+      changeFrequency: "monthly" as const,
+      priority: 0.85,
+    })),
+  ];
+
+  return [...staticPages, ...categoryPages, ...toolPages, ...guidePages, ...examPages];
 }
