@@ -1,5 +1,6 @@
 import { CATEGORIES, TOOLS_REGISTRY } from "../src/lib/tools/registry";
 import { GUIDES } from "../src/lib/content/guides";
+import { EXAM_SPECS } from "../src/lib/content/exam-specs";
 import { absoluteUrl, getIndexNowKey, getSiteUrl } from "../src/lib/seo/site";
 
 function buildAllIndexableUrls(): string[] {
@@ -19,8 +20,9 @@ function buildAllIndexableUrls(): string[] {
     (t) => `/tools/${t.slug}`,
   );
   const guidePaths = GUIDES.map((g) => `/guides/${g.slug}`);
+  const examPaths = ["/exam-photo-signature-size", ...EXAM_SPECS.map((s) => `/exam-photo-signature-size/${s.slug}`)];
 
-  return [...staticPaths, ...categoryPaths, ...toolPaths, ...guidePaths].map((p) =>
+  return [...staticPaths, ...categoryPaths, ...toolPaths, ...guidePaths, ...examPaths].map((p) =>
     absoluteUrl(p),
   );
 }
