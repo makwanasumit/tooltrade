@@ -83,7 +83,7 @@ export function renderOgCard({
                 {SITE_NAME}
               </span>
               <span style={{ fontSize: "16px", color: "#5A5750", fontWeight: 600 }}>
-                tools.sumitmakwana.com
+                everydaytools.sumitmakwana.com
               </span>
             </div>
           </div>

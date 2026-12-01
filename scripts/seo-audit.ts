@@ -48,11 +48,11 @@ async function main() {
     const r = await fetchStatus(p);
     check(r.status === 200, `${p} -> HTTP ${r.status}`);
     if (p === "/robots.txt") {
-      check(r.text.includes("tools.sumitmakwana.com/sitemap.xml"), "robots.txt points to canonical sitemap");
+      check(r.text.includes("everydaytools.sumitmakwana.com/sitemap.xml"), "robots.txt points to canonical sitemap");
       check(r.text.includes("OAI-SearchBot") && r.text.includes("PerplexityBot"), "robots.txt lists AI search bots");
     }
     if (p === "/sitemap.xml") {
-      check(r.text.includes("https://tools.sumitmakwana.com/tools/merge-pdf"), "sitemap.xml uses canonical tools.sumitmakwana.com URLs");
+      check(r.text.includes("https://everydaytools.sumitmakwana.com/tools/merge-pdf"), "sitemap.xml uses canonical everydaytools.sumitmakwana.com URLs");
       check(!r.text.includes("everyday-tools.example"), "sitemap.xml has zero .example placeholder URLs");
       check(!r.text.includes("/cookie-preferences"), "sitemap.xml excludes noindex cookie-preferences");
     }
@@ -78,7 +78,7 @@ async function main() {
   for (const p of samplePages) {
     const { status, text } = await fetchStatus(p);
     check(status === 200, `Page ${p} -> HTTP ${status}`);
-    const hasCanonical = /<link[^>]+rel="canonical"[^>]+href="https:\/\/tools\.sumitmakwana\.com/.test(text);
+    const hasCanonical = /<link[^>]+rel="canonical"[^>]+href="https:\/\/everydaytools\.sumitmakwana\.com/.test(text);
     check(hasCanonical, `Page ${p} has absolute canonical URL`);
     check(text.includes('property="og:title"') && text.includes('property="og:image"'), `Page ${p} has OpenGraph title & image`);
     check(text.includes('name="twitter:card"'), `Page ${p} has Twitter card`);

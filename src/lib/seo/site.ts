@@ -6,7 +6,7 @@ export const SITE_TAGLINE = "Free Browser-Local Utilities & AI Prep Tools";
 export const SITE_DESCRIPTION =
   "Fast, private online tools for images, PDFs, text, JSON, QR codes, dates, and AI preparation — executed locally in your browser with honest Exact, Estimated, and Heuristic accuracy labels.";
 export const SITE_LOCALE = "en_US";
-export const DEFAULT_SITE_URL = "https://tools.sumitmakwana.com";
+export const DEFAULT_SITE_URL = "https://everydaytools.sumitmakwana.com";
 export const SITE_LAST_REVIEWED = "2026-12-01";
 export const DEFAULT_INDEXNOW_KEY = "7c8e2b9a4f1d6038a5e9c2b47d1f8032";
 
@@ -29,8 +29,11 @@ function normalizeOrigin(rawUrl: string): string {
   const withScheme = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
   try {
     const parsed = new URL(withScheme);
-    // Upgrade http://tools.sumitmakwana.com to canonical https:// (domain redirects 308 -> https).
-    if (parsed.hostname === "tools.sumitmakwana.com" && parsed.protocol === "http:") {
+    // The site moved from tools.sumitmakwana.com, which no longer serves pages. A stale
+    // NEXT_PUBLIC_SITE_URL must not point canonicals, the sitemap or robots.txt at it.
+    if (parsed.hostname === "tools.sumitmakwana.com") return DEFAULT_SITE_URL;
+    // Upgrade http:// to canonical https:// (the domain redirects 308 -> https).
+    if (parsed.hostname === "everydaytools.sumitmakwana.com" && parsed.protocol === "http:") {
       parsed.protocol = "https:";
     }
     return parsed.origin;

@@ -26,15 +26,17 @@ afterEach(() => {
 });
 
 describe("SEO, AEO, GEO & Indexing configuration", () => {
-  it("normalizes canonical site URL to https://tools.sumitmakwana.com", () => {
+  it("normalizes canonical site URL to https://everydaytools.sumitmakwana.com", () => {
     delete process.env.NEXT_PUBLIC_SITE_URL;
-    expect(getSiteUrl()).toBe("https://tools.sumitmakwana.com");
+    expect(getSiteUrl()).toBe("https://everydaytools.sumitmakwana.com");
     expect(absoluteUrl("/tools/merge-pdf")).toBe(
-      "https://tools.sumitmakwana.com/tools/merge-pdf",
+      "https://everydaytools.sumitmakwana.com/tools/merge-pdf",
     );
 
-    process.env.NEXT_PUBLIC_SITE_URL = "http://tools.sumitmakwana.com/";
-    expect(getSiteUrl()).toBe("https://tools.sumitmakwana.com");
+    process.env.NEXT_PUBLIC_SITE_URL = "http://everydaytools.sumitmakwana.com/";
+    expect(getSiteUrl()).toBe("https://everydaytools.sumitmakwana.com");
+    process.env.NEXT_PUBLIC_SITE_URL = "https://tools.sumitmakwana.com";
+    expect(getSiteUrl()).toBe("https://everydaytools.sumitmakwana.com");
   });
 
   it("generates complete sitemap without .example or noindex routes", () => {
@@ -43,7 +45,7 @@ describe("SEO, AEO, GEO & Indexing configuration", () => {
     const publishedCount = TOOLS_REGISTRY.filter((t) => t.status === "published").length;
     expect(entries.length).toBe(9 + CATEGORIES.length + publishedCount + GUIDES.length);
     for (const entry of entries) {
-      expect(entry.url.startsWith("https://tools.sumitmakwana.com")).toBe(true);
+      expect(entry.url.startsWith("https://everydaytools.sumitmakwana.com")).toBe(true);
       expect(entry.url).not.toContain("everyday-tools.example");
       expect(entry.url).not.toContain("/cookie-preferences");
     }
@@ -51,8 +53,8 @@ describe("SEO, AEO, GEO & Indexing configuration", () => {
 
   it("configures robots.txt for search and AI crawlers", () => {
     const r = robots();
-    expect(r.sitemap).toBe("https://tools.sumitmakwana.com/sitemap.xml");
-    expect(r.host).toBe("https://tools.sumitmakwana.com");
+    expect(r.sitemap).toBe("https://everydaytools.sumitmakwana.com/sitemap.xml");
+    expect(r.host).toBe("https://everydaytools.sumitmakwana.com");
     const rules = Array.isArray(r.rules) ? r.rules : [r.rules];
     const agents = rules.flatMap((rule) =>
       Array.isArray(rule.userAgent) ? rule.userAgent : [rule.userAgent],
@@ -72,16 +74,16 @@ describe("SEO, AEO, GEO & Indexing configuration", () => {
     const tool = TOOLS_REGISTRY[0]!;
     const cat = CATEGORIES.find((c) => c.slug === tool.category);
     const appLd = buildToolSchema(tool, cat);
-    expect(appLd.url).toBe(`https://tools.sumitmakwana.com/tools/${tool.slug}`);
+    expect(appLd.url).toBe(`https://everydaytools.sumitmakwana.com/tools/${tool.slug}`);
     expect(appLd.isAccessibleForFree).toBe(true);
 
     const crumbs = buildBreadcrumbSchema([
       { name: "Home", path: "/" },
       { name: tool.name, path: `/tools/${tool.slug}` },
     ]);
-    expect(crumbs.itemListElement[0]!.item).toBe("https://tools.sumitmakwana.com");
+    expect(crumbs.itemListElement[0]!.item).toBe("https://everydaytools.sumitmakwana.com");
     expect(crumbs.itemListElement[1]!.item).toBe(
-      `https://tools.sumitmakwana.com/tools/${tool.slug}`,
+      `https://everydaytools.sumitmakwana.com/tools/${tool.slug}`,
     );
 
     const faqLd = buildFaqSchema(tool.faqs, `/tools/${tool.slug}`);
@@ -103,7 +105,7 @@ describe("SEO, AEO, GEO & Indexing configuration", () => {
     expect(llmsRes.status).toBe(200);
     const llmsBody = await llmsRes.text();
     expect(llmsBody).toContain("# Everyday Tools Hub");
-    expect(llmsBody).toContain("https://tools.sumitmakwana.com/llms-full.txt");
+    expect(llmsBody).toContain("https://everydaytools.sumitmakwana.com/llms-full.txt");
     for (const tool of TOOLS_REGISTRY.filter((t) => t.status === "published")) {
       expect(llmsBody).toContain(`/tools/${tool.slug}`);
     }
